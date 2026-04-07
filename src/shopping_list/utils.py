@@ -1,11 +1,8 @@
 def calc_line_total(item):
-    """Atgriež qty × price"""
-    return round(item["qty"] * item["price"], 2)
+    return item["qty"] * item["price"]
 
 def calc_grand_total(items):
-    """Summē visus line totals"""
-    return round(sum(calc_line_total(item) for item in items), 2)
+    return sum(calc_line_total(i) for i in items)
 
 def count_units(items):
-    """Saskaita kopējo vienību skaitu"""
-    return sum(item["qty"] for item in items)
+    return sum(i["qty"] for i in items)
